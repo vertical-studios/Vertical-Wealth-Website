@@ -39,6 +39,8 @@
 .on-white { --bg: var(--white); --fg: var(--black); --accent: var(--purple); --accent-ink: var(--white); --line: var(--black); --btn-hover-bg: var(--black); --btn-hover-fg: var(--yellow); --focus: var(--accent); }
 .on-black { --bg: var(--black); --fg: var(--white); --accent: var(--yellow); --accent-ink: var(--black); --line: var(--white); --btn-hover-bg: var(--white); --btn-hover-fg: var(--black); --focus: var(--yellow); }
 .on-purple { --bg: var(--purple); --fg: var(--white); --accent: var(--yellow); --accent-ink: var(--black); --line: var(--white); --btn-hover-bg: var(--white); --btn-hover-fg: var(--black); --focus: var(--yellow); }
+/* Back-to-back sections on the same surface read as one band, so the second skips its top padding instead of doubling the gap. */
+.on-white + .section.on-white, .on-black + .section.on-black, .on-purple + .section.on-purple { padding-top: 0; }
 
 /* Boxes: flat cards with an accent top edge */
 .box { background: var(--bg); color: var(--fg); border: 2px solid var(--line); border-top: 6px solid var(--accent); }
