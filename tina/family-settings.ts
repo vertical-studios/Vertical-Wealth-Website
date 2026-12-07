@@ -3,7 +3,7 @@
 // and footer the same way.
 
 // Shown under every nav, button and header label in the editor so new ones stay in Title Case.
-export const TITLE_CASE = "Use Title Case, e.g. Book a Call or How We Work. Keep a, an, the, and, or, for, of and to lowercase unless they come first.";
+export const TITLE_CASE = "Use Title Case, e.g. Book a Call or How We Work. Keep a, an, the, and, or, for, of, to, with and from lowercase unless they come first.";
 
 const link = (name: string, label: string, extra: any[] = []) => ({
   type: "object" as const, name, label, list: true,
@@ -39,7 +39,7 @@ export const settingsFields: any[] = [
   ] },
   { type: "string", name: "tagline", label: "Footer tagline" },
   { type: "string", name: "verse", label: "Footer verse (optional)" },
-  { type: "string", name: "contactHeading", label: "Footer contact heading (e.g. Talk With Us)", description: TITLE_CASE },
+  { type: "string", name: "contactHeading", label: "Footer contact heading (e.g. Talk with Us)", description: TITLE_CASE },
   { type: "string", name: "locationNote", label: "Footer location note (optional)" },
   { type: "string", name: "address", label: "Address" },
   { type: "string", name: "phone", label: "Phone" },

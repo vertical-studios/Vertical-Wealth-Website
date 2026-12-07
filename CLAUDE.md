@@ -56,7 +56,7 @@ The companies feed each other: Studios' apprentices are Immersive students, Stud
 - The five Vertical values: Intention, Service, Innovation, Transformation, Achievement.
 - The family verse is Ephesians 3:20, "immeasurably more than all we ask or imagine". Taglines riff on it.
 - Voice: human, warm, direct and confident. Faith is stated plainly, never as decoration. No hype, filler or generic marketing language, and no em dashes or en dashes anywhere. Every page ends with a clear next step.
-- Labels (nav, dropdowns, footer links and headings, buttons, card links, hero eyebrows) are Title Case: "Book a Call", "How We Work", with a, an, the, and, or, for, of and to lowercase unless first. Headlines and body copy are sentence case.
+- Labels (nav, dropdowns, footer links and headings, buttons, card links, hero eyebrows) are Title Case ("Book a Call", "How We Work", "Talk with Us"): a, an, the, and, or, for, of, to, with and from stay lowercase unless first. Headlines and body copy are sentence case.
 
 ## Shared design system
 

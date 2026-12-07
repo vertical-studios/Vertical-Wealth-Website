@@ -24,7 +24,7 @@ const cta = { href: settings.navCta?.href || "/", label: settings.navCta?.label 
   {logins.length > 0 && (
     <div class="util">
       <div class="wrap util-in">
-        <span class="util-h">{settings.utilityLabel || "Client login"}</span>
+        <span class="util-h">{settings.utilityLabel || "Client Login"}</span>
         {logins.map((l: any) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
       </div>
     </div>
@@ -72,7 +72,7 @@ const cta = { href: settings.navCta?.href || "/", label: settings.navCta?.label 
       <a class="btn btn-primary nav-cta" href={cta.href}>{cta.label}</a>
       {logins.length > 0 && (
         <div class="m-logins">
-          <p class="sec-h">{settings.utilityLabel || "Client login"}</p>
+          <p class="sec-h">{settings.utilityLabel || "Client Login"}</p>
           {logins.map((l: any) => <a href={l.href} target="_blank" rel="noopener">{l.label}</a>)}
         </div>
       )}

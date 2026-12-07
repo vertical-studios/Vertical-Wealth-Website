@@ -116,7 +116,7 @@
       ],
       "buttons": [
         {
-          "label": "Talk With Brian",
+          "label": "Talk with Brian",
           "href": "/book-a-call",
           "style": "secondary"
         }
