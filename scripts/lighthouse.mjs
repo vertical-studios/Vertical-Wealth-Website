@@ -10,6 +10,10 @@
 //   npm run lighthouse -- --live          Google PageSpeed Insights against the live site, same pages.
 //                                         Needs PAGESPEED_API_KEY (or a key the network adds for
 //                                         www.googleapis.com); --url=https://... overrides the address.
+//
+// Pages whose content file sets "noindex": true (thank-you pages) are kept out of search on
+// purpose, so their SEO score leaves out the "blocked from indexing" audit and is marked *.
+// Any other page that is blocked from indexing still fails.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -30,6 +34,14 @@ const LIVE = {
 const args = process.argv.slice(2);
 const live = args.includes("--live");
 const all = args.includes("--all");
+
+// Clean paths of pages that are noindex on purpose, from their content files.
+const NOINDEX = new Set(
+  (fs.existsSync("content/pages") ? fs.readdirSync("content/pages") : [])
+    .filter((f) => f.endsWith(".json"))
+    .filter((f) => { try { return JSON.parse(fs.readFileSync(path.join("content/pages", f), "utf8")).noindex === true; } catch { return false; } })
+    .map((f) => (f === "home.json" ? "/" : `/${f.replace(/\.json$/, "")}`)),
+);
 
 // Node's fetch ignores HTTPS_PROXY unless asked; cloud sandboxes route through one.
 if (live && (process.env.HTTPS_PROXY || process.env.https_proxy) && !process.env.NODE_USE_ENV_PROXY) {
@@ -85,17 +97,19 @@ function pagesToAudit() {
 async function main() {
   const pages = pagesToAudit();
   const results = live ? await runLive(pages) : await runLocal(pages);
-  let failed = 0, errored = 0;
+  let failed = 0, errored = 0, adjusted = false;
   console.log("");
   for (const r of results) {
     if (r.error) { errored++; console.log(`FAIL  ${r.form.padEnd(7)} ${r.page}  ${r.error}`); continue; }
     const low = CATEGORIES.filter((c) => r.scores[c] < MIN);
     if (low.length) failed++;
-    const cells = CATEGORIES.map((c) => `${SHORT[c]} ${String(r.scores[c]).padStart(3)}`).join("  ");
+    if (r.noindex) adjusted = true;
+    const cells = CATEGORIES.map((c) => `${SHORT[c]} ${String(r.scores[c]).padStart(3)}${c === "seo" && r.noindex ? "*" : ""}`).join("  ");
     console.log(`${low.length ? "FAIL" : "ok  "}  ${r.form.padEnd(7)} ${cells}  ${r.page}`);
     for (const c of low) for (const a of r.weak[c] || []) console.log(`        ${SHORT[c]}: ${a}`);
     if (low.length && r.report) console.log(`        full report: ${r.report}`);
   }
+  if (adjusted) console.log(`\n* noindex on purpose (its content file sets "noindex": true), so SEO leaves out "blocked from indexing".`);
   if (failed) console.log(`\n${failed} of ${results.length} runs scored under ${MIN} in at least one category. Fix them before you push.`);
   if (errored) console.log(`\n${errored} of ${results.length} runs could not be scored (see the reasons above). An unscored page is not a pass.`);
   if (!failed && !errored) console.log(`\nAll ${results.length} runs scored ${MIN} or better in every category.`);
@@ -103,26 +117,39 @@ async function main() {
 }
 
 // The audits that cost the most points in a category, for the failure report.
-function weakAudits(lhr, cat) {
+function weakAudits(lhr, cat, skip = []) {
   return (lhr.categories[cat]?.auditRefs || [])
-    .filter((ref) => ref.weight > 0 && lhr.audits[ref.id]?.score !== null && lhr.audits[ref.id]?.score < 0.9)
+    .filter((ref) => !skip.includes(ref.id) && ref.weight > 0 && lhr.audits[ref.id]?.score !== null && lhr.audits[ref.id]?.score < 0.9)
     .sort((a, b) => b.weight * (1 - lhr.audits[b.id].score) - a.weight * (1 - lhr.audits[a.id].score))
     .slice(0, 4)
     .map((ref) => lhr.audits[ref.id].title);
 }
 
+// A category score recomputed the way Lighthouse does (weighted mean of scored audits), minus `skip`.
+function scoreWithout(lhr, cat, skip) {
+  let sum = 0, weight = 0;
+  for (const ref of lhr.categories[cat]?.auditRefs || []) {
+    const a = lhr.audits[ref.id];
+    if (skip.includes(ref.id) || !ref.weight || a?.score == null || ["notApplicable", "manual", "informative"].includes(a.scoreDisplayMode)) continue;
+    sum += ref.weight * a.score; weight += ref.weight;
+  }
+  return weight ? Math.round((sum / weight) * 100) : 0;
+}
+
 function summarize(lhr, page, form) {
   const scores = {}, weak = {};
+  const noindex = NOINDEX.has(page);
   for (const c of CATEGORIES) {
-    scores[c] = Math.round((lhr.categories[c]?.score ?? 0) * 100);
-    if (scores[c] < MIN) weak[c] = weakAudits(lhr, c);
+    const skip = c === "seo" && noindex ? ["is-crawlable"] : [];
+    scores[c] = skip.length ? scoreWithout(lhr, c, skip) : Math.round((lhr.categories[c]?.score ?? 0) * 100);
+    if (scores[c] < MIN) weak[c] = weakAudits(lhr, c, skip);
   }
   let report;
   if (CATEGORIES.some((c) => scores[c] < MIN)) {
     report = path.join(os.tmpdir(), `lighthouse-${form}${page === "/" ? "-home" : page.replace(/\W+/g, "-")}.json`);
     fs.writeFileSync(report, JSON.stringify(lhr));
   }
-  return { page, form, scores, weak, report };
+  return { page, form, scores, weak, report, noindex };
 }
 
 async function runLocal(pages) {
