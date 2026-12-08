@@ -1,12 +1,12 @@
 {
-  "title": "Who We Serve | Vertical Wealth",
+  "title": "Who We Serve: Christian Financial Planning | Vertical Wealth",
   "description": "Christian financial planning for busy professionals, established stewards, couples nearing retirement, business owners and anyone who has lost a spouse.",
   "blocks": [
     {
       "_template": "hero",
       "eyebrow": "Who We Serve",
       "headline": "Planning for every season",
-      "body": "People often come to us at a turning point. A career that leaves no time to plan. Retirement a few years out. A business sale on the horizon. A loss that changes everything. Wherever you are, we help you see the whole picture and plan with purpose.",
+      "body": "People often come to us at a turning point. A career that leaves no time to plan. Retirement a few years out. A business sale on the horizon. A loss that turns life upside down. Wherever you are, we help you see the whole picture and plan with purpose.",
       "buttons": [
         {
           "label": "Get Weekly Lessons",
@@ -79,7 +79,7 @@
       ],
       "buttons": [
         {
-          "label": "Explore Our Services",
+          "label": "See Our Services",
           "href": "/services",
           "style": "secondary"
         }

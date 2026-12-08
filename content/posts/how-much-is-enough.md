@@ -22,7 +22,7 @@ That moving target is worth paying attention to. One of our guiding principles f
 
 A man in the crowd asks Jesus to make his brother divide an inheritance with him. Jesus declines, and then gives a warning: "Watch out! Be on your guard against all kinds of greed; life does not consist in an abundance of possessions" (Luke 12:15).
 
-Then he tells a parable. A rich man's land produces a huge harvest, more than his barns can hold. So he makes a plan. He'll tear down his barns, build bigger ones and store everything. Then he'll tell himself to take life easy, and eat, drink and be merry.
+Then He tells a parable. A rich man's land produces a huge harvest, more than his barns can hold. So he makes a plan. He'll tear down his barns, build bigger ones and store everything. Then he'll tell himself to take life easy, and eat, drink and be merry.
 
 God's reply is sobering:
 
@@ -65,6 +65,6 @@ Set aside 20 minutes this week, alone or with your spouse, and work through a fe
 
 ## Bigger barns, or heavenly treasure?
 
-Jesus follows the parable with words of comfort. Do not worry, he says, about what you will eat or wear. "Seek his kingdom, and these things will be given to you as well" (Luke 12:31). And then, "For where your treasure is, there your heart will be also" (Luke 12:34).
+Jesus follows the parable with words of comfort. Do not worry, He says, about what you will eat or wear. "Seek his kingdom, and these things will be given to you as well" (Luke 12:31). And then, "For where your treasure is, there your heart will be also" (Luke 12:34).
 
 Enough is a personal question, and no single number fits every family. If you'd like help turning your answer into a plan, a [discovery call](/book-a-call) is 15 minutes with Brian, with no pressure and no statements needed. And if you'd like one idea to reflect on each week, [get Weekly Lessons](/weekly-lessons), our free weekly email.

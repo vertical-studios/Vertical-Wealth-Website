@@ -1,12 +1,12 @@
 {
-  "title": "Financial Planning Services | Vertical Wealth",
+  "title": "Financial Planning Services in Indianapolis | Vertical Wealth",
   "description": "Wealth plans, portfolio management, estate planning, risk management and more. Holistic, fiduciary, fee-based financial planning from Vertical Wealth.",
   "blocks": [
     {
       "_template": "hero",
       "eyebrow": "Services",
       "headline": "Holistic planning, rooted in faith",
-      "body": "Vertical Wealth takes a holistic, values-driven approach to financial planning. Our service is fiduciary and fee-based, customized to your specific needs. It all starts with a free discovery call, where we get to know you and your goals.",
+      "body": "Vertical Wealth takes a holistic, values-driven approach to financial planning. Our service is fiduciary and fee-based, customized to your specific needs. It all starts with a free 15-minute discovery call with Brian, where we get to know you and your goals.",
       "buttons": [
         {
           "label": "Book a Discovery Call",
@@ -71,7 +71,7 @@
       "_template": "richText",
       "heading": "Fiduciary and fee-based",
       "anchor": "fees",
-      "body": "Our service is fiduciary and fee-based. Advisory fees are a percentage of the assets we manage. The full fee schedule is in our Form ADV, available on request.\n\nIn a world of shifting values, we ground our advice in timeless truth. A few core biblical principles shape how we see wealth, purpose and stewardship. [Read about our approach](/our-approach).",
+      "body": "Our service is fiduciary and fee-based. Advisory fees are a percentage of the assets we manage. The full fee schedule is in our Form ADV, available on request.\n\nFaith shapes how we see wealth, purpose and stewardship, and it shapes every plan we build. [Read about our approach](/our-approach).",
       "buttons": [
         {
           "label": "See How It Works",

@@ -1,12 +1,12 @@
 {
-  "title": "Book a Discovery Call | Vertical Wealth",
+  "title": "Book a Free 15-Minute Discovery Call | Vertical Wealth",
   "description": "Book a free 15-minute discovery call with Brian Wheeler. No pressure and no statements needed, just a big-picture talk about your goals and questions.",
   "blocks": [
     {
       "_template": "hero",
       "eyebrow": "Discovery Call",
       "headline": "Book a discovery call",
-      "body": "Fifteen minutes with Brian, with no pressure and no statements needed. It's a big-picture conversation about your story, your goals and your biggest questions, and a chance to see if we're the right fit.",
+      "body": "A free 15-minute call with Brian, with no pressure and no statements needed. It's a big-picture conversation about your story, your goals and your biggest questions, and a chance to see if we're the right fit.",
       "image": "https://images.squarespace-cdn.com/content/v1/68995ae8093dec7d1e7e63b0/ada9b915-580d-4653-9f07-1aee98ce82d6/14+%281%29.jpg",
       "imageAlt": "Brian Wheeler, founder of Vertical Wealth",
       "buttons": [
@@ -33,7 +33,7 @@
       "tone": "purple",
       "items": [
         "Discovery call: About 15 minutes with Brian. Share your story, your goals and your biggest questions.",
-        "Deep dive: If it's a fit, we schedule a 1 to 2 hour meeting to gather the details, learn about your values, hopes and dreams, and analyze your full picture.",
+        "Deep dive: If it's a fit, we schedule a meeting of 1 to 2 hours to gather the details, learn about your values, hopes and dreams, and analyze your full picture.",
         "Your plan: We present a clear, customized plan and help you put it into action."
       ],
       "buttons": [
@@ -68,7 +68,7 @@
         },
         {
           "question": "What happens after the call?",
-          "answer": "If it looks like a good fit, we schedule the deep dive, a 1 to 2 hour meeting where we gather your financial information and talk about your values, hopes and dreams. If it isn't a fit, there's no pressure. [See how it works](/how-it-works)."
+          "answer": "If it looks like a good fit, we schedule the deep dive, a meeting of 1 to 2 hours where we gather your financial information and talk about your values, hopes and dreams. If it isn't a fit, there's no pressure. [See how it works](/how-it-works)."
         },
         {
           "question": "How do your fees work?",

@@ -50,13 +50,13 @@
         {
           "title": "Planning",
           "body": "Your financial plan in MoneyGuidePro.",
-          "linkLabel": "Log in to Planning",
+          "linkLabel": "Log In to Planning",
           "linkHref": "https://www.moneyguidepro.com/ifa/Guests.aspx?gst=&sDestPage=10032"
         },
         {
           "title": "Accounts",
           "body": "Your investment accounts at Schwab.",
-          "linkLabel": "Log in to Accounts",
+          "linkLabel": "Log In to Accounts",
           "linkHref": "https://client.schwab.com/Areas/Access/Login"
         }
       ]

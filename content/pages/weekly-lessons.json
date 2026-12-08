@@ -1,6 +1,6 @@
 {
   "title": "Free Weekly Lessons on Faith and Money | Vertical Wealth",
-  "description": "One short, free email each week with scripture, a personal insight from Brian Wheeler and one step you can take. Unsubscribe any time.",
+  "description": "Get one short, free email each week with scripture, a personal insight from Brian Wheeler and one practical step for your money. Unsubscribe any time.",
   "blocks": [
     {
       "_template": "hero",
@@ -41,7 +41,7 @@
     {
       "_template": "embed",
       "heading": "Get Weekly Lessons",
-      "body": "Add your name and email, and the lessons will start arriving in your inbox. It's free, there's no obligation, and you can unsubscribe any time.",
+      "body": "Add your name and email, and the lessons will start arriving in your inbox. It's free, there's no obligation and you can unsubscribe any time.",
       "kind": "form",
       "widgetId": "Tleyh88lPOLOomyni9i8",
       "height": 495,
