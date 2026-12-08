@@ -9,6 +9,24 @@
    Layout, type sizes and buttons come from family.css; this file sets colors and texture only.
    Every section sets four surface tokens, so a block styled with var(--fg), var(--accent) and
    var(--line) looks right on white, black and purple without per-tone overrides. */
+/* Size-matched stand-ins for Bebas Neue Pro while the Adobe Fonts kit loads, so headings and the nav
+   keep the same width and line height before and after it arrives (no layout shift, no nav wrapping).
+   Measured: Bebas Neue Pro is about 64% as wide as Arial and 68% as wide as Roboto; ascent 0.92em, descent 0.20em.
+   63% (Roboto 67.13%) gave the fewest line-break differences across every heading on the three sites.
+   The overrides are divided by size-adjust, because browsers scale them by it. */
+@font-face {
+  font-family: "bebas-fallback-arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold"), local("Helvetica Bold"), local("Helvetica-Bold");
+  font-weight: 100 900;
+  size-adjust: 63%; ascent-override: 146.03%; descent-override: 31.75%; line-gap-override: 0%;
+}
+@font-face {
+  font-family: "bebas-fallback-roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  font-weight: 100 900;
+  size-adjust: 67.13%; ascent-override: 137.05%; descent-override: 29.79%; line-gap-override: 0%;
+}
+
 :root {
   --black: #000000;
   --white: #ffffff;
@@ -16,7 +34,7 @@
   --yellow-light: #f4d75f;    /* only to highlight text on black */
   --purple: #663399;          /* Vertical Wealth's own color (confirm hex against the brand guide) */
 
-  --display: "bebas-neue-pro", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  --display: "bebas-neue-pro", "bebas-fallback-arial", "bebas-fallback-roboto", "Bebas Neue", "Arial Narrow", Impact, sans-serif;
   --body: "Roboto", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Surface tokens, white by default */

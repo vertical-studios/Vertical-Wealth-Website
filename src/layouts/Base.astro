@@ -50,7 +50,11 @@ const GTM_ID = import.meta.env.PUBLIC_GTM_ID || "";
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Bebas Neue Pro: Adobe Fonts kit "Vertical Wealth Website" (xhb8qju), licensed for
          verticalwealth.life, www.verticalwealth.life, *.vercel.app and localhost. -->
-    <link rel="stylesheet" href="https://use.typekit.net/xhb8qju.css" />
+    <!-- Loaded without blocking first paint: until it arrives, headings use the size-matched
+         stand-ins in global.css, so nothing moves when Bebas swaps in. -->
+    <link rel="preload" as="style" href="https://use.typekit.net/xhb8qju.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/xhb8qju.css" media="print" onload="this.media='all'" />
+    <noscript><link rel="stylesheet" href="https://use.typekit.net/xhb8qju.css" /></noscript>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" media="print" onload="this.media='all'" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" /></noscript>
     {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
