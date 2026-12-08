@@ -7,7 +7,7 @@ const d = post.data;
 <article class="card" data-category={d.category}>
   <a href={postUrl(post)} class="link">
     <div class="thumb">
-      {d.image ? <img class="photo" src={sized(d.image, 750)} alt={d.imageAlt || ""} loading="lazy" width="750" height="469" /> : <div class="ph" aria-hidden="true">VW</div>}
+      {d.image ? <img class:list={["photo", d.imageFit && d.imageFit !== "fill" && `fit-${d.imageFit}`]} src={sized(d.image, 750)} alt={d.imageAlt || ""} loading="lazy" width="750" height="469" /> : <div class="ph" aria-hidden="true">VW</div>}
     </div>
     <div class="body">
       <p class="meta"><span class="cat">{d.category}</span><span>{readingTime(post.body)} min read</span></p>
@@ -30,4 +30,6 @@ const d = post.data;
   .cat { font-weight: 700; }
   h3 { font-size: var(--fs-card); margin-bottom: 10px; }
   .desc { font-size: 0.98rem; flex: 1; }
+  .thumb img.fit-whole { object-fit: contain; background: #fff; }
+  .thumb img.fit-face { object-position: 50% 10%; }
 </style>

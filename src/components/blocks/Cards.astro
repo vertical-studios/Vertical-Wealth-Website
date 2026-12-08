@@ -14,7 +14,7 @@ const ext = (h = "") => /^https?:/.test(h);
     <ul class:list={["grid", `n${Math.min(items?.length || 0, 6)}`]}>
       {items?.map((c: any) => (
         <li class:list={["card", { box: style === "boxed" }]} data-tina-field={tf(c)}>
-          {c.image && <img class:list={["cimg", { logo: c.imageIsLogo }]} src={sized(c.image, 800)} alt={c.imageAlt || ""} loading="lazy" data-tina-field={tf(c, "image")} />}
+          {c.image && <img class:list={["cimg", { logo: c.imageIsLogo }, c.imageFit && c.imageFit !== "fill" && `fit-${c.imageFit}`]} src={sized(c.image, 800)} alt={c.imageAlt || ""} loading="lazy" data-tina-field={tf(c, "image")} />}
           {c.eyebrow && <p class="kicker" data-tina-field={tf(c, "eyebrow")}>{c.eyebrow}</p>}
           <h3 data-tina-field={tf(c, "title")}>{c.title}</h3>
           {c.body && <div class="text prose" data-tina-field={tf(c, "body")} set:html={richText(c.body)} />}
@@ -44,4 +44,7 @@ const ext = (h = "") => /^https?:/.test(h);
   .text :global(a) { position: relative; z-index: 1; }
   .card:has(.more:hover), .card:has(.more:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; }
   .more:focus-visible { outline: none; }
+  .cimg.fit-whole { aspect-ratio: auto; height: auto; object-fit: contain; }
+  /* Headshots get a square frame so the whole head and shoulders fit. */
+  .cimg.fit-face { aspect-ratio: 1 / 1; object-position: 50% 10%; }
 </style>

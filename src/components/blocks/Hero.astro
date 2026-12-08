@@ -2,7 +2,7 @@
 import Buttons from "../Buttons.astro";
 import { sized, srcset } from "../../lib/img";
 import { tf } from "../../lib/tina";
-const { eyebrow, headline, body, image, imageAlt, buttons, index } = Astro.props;
+const { eyebrow, headline, body, image, imageAlt, imageFit, buttons, index } = Astro.props;
 const first = index === 0;
 // A headline made of short sentences ("Live boldly. Give generously.") sets one sentence per line.
 const lines: string[] = (headline || "").match(/[^.!?]+[.!?]+/g)?.map((x: string) => x.trim()) || [];
@@ -18,7 +18,7 @@ const Tag = first ? "h1" : "h2";
     </div>
     {image && (
       <figure class="media" data-tina-field={tf(Astro.props, "image")}>
-        <img class="photo" src={sized(image, 1500)} srcset={srcset(image)} sizes="(max-width: 900px) 100vw, 46vw" alt={imageAlt || ""} loading={first ? "eager" : "lazy"} fetchpriority={first ? "high" : "auto"} />
+        <img class:list={["photo", imageFit && imageFit !== "fill" && `fit-${imageFit}`]} src={sized(image, 1500)} srcset={srcset(image)} sizes="(max-width: 900px) 100vw, 46vw" alt={imageAlt || ""} loading={first ? "eager" : "lazy"} fetchpriority={first ? "high" : "auto"} />
       </figure>
     )}
   </div>
@@ -34,4 +34,6 @@ const Tag = first ? "h1" : "h2";
   .media { margin: 0; border-left: 12px solid var(--accent); }
   .media img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 25%; }
   @media (max-width: 900px) { .has-img .inner { grid-template-columns: 1fr; } }
+  .media img.fit-whole { aspect-ratio: auto; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin-inline: auto; display: block; object-fit: contain; }
+  .media img.fit-face { object-position: 50% 10%; }
 </style>

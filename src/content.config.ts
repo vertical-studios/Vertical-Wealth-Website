@@ -23,6 +23,7 @@ export const collections = {
       category: z.enum(CATEGORIES),
       image: z.string().optional().nullable(),
       imageAlt: z.string().optional().nullable(),
+      imageFit: z.enum(["fill", "whole", "face"]).optional().nullable(),
       draft: z.boolean().default(false),
       faqs: z
         .array(z.object({ question: z.string(), answer: z.string() }))

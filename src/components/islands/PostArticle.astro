@@ -25,7 +25,7 @@ const date = d?.date ? new Date(d.date) : null;
     </header>
     {d.image && (
       <figure class="cover wrap" data-tina-field={tf(d, "image")}>
-        <img src={sized(d.image, 1500)} srcset={srcset(d.image)} sizes="(max-width: 1180px) 100vw, 1180px" alt={d.imageAlt || ""} width="1500" height="844" fetchpriority="high" />
+        <img class:list={[d.imageFit && d.imageFit !== "fill" && `fit-${d.imageFit}`]} src={sized(d.image, 1500)} srcset={srcset(d.image)} sizes="(max-width: 1180px) 100vw, 1180px" alt={d.imageAlt || ""} width="1500" height="844" fetchpriority="high" />
       </figure>
     )}
     <div class="wrap narrow section-sm">
@@ -57,4 +57,6 @@ const date = d?.date ? new Date(d.date) : null;
   .article :global(th), .article :global(td) { text-align: left; padding: 10px 12px; border-bottom: 2px solid var(--black); vertical-align: top; }
   .article :global(th) { background: var(--purple); color: var(--white); }
   .article :global(li) { margin-bottom: 0.45em; }
+  .cover img.fit-whole { aspect-ratio: auto; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin-inline: auto; display: block; object-fit: contain; }
+  .cover img.fit-face { object-position: 50% 10%; }
 </style>
