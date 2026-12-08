@@ -2,19 +2,21 @@
 import Buttons from "../Buttons.astro";
 import { richText } from "../../lib/richtext";
 import { sized } from "../../lib/img";
+import { imageSize } from "../../lib/imagesize";
 import { tf } from "../../lib/tina";
 import { toneClass } from "../../lib/tone";
 const { heading, body, items = [], tone, style = "boxed", buttons, anchor } = Astro.props;
 const ext = (h = "") => /^https?:/.test(h);
+const dims = await Promise.all((items || []).map((c: any) => (c?.imageFit === "whole" ? imageSize(c.image) : null)));
 ---
 <section class:list={["section cards", toneClass(tone), `s-${style}`]} id={anchor || undefined} data-tina-field={tf(Astro.props)}>
   <div class="wrap">
     {heading && <h2 data-tina-field={tf(Astro.props, "heading")}>{heading}</h2>}
     {body && <p class="lede" data-tina-field={tf(Astro.props, "body")}>{body}</p>}
     <ul class:list={["grid", `n${Math.min(items?.length || 0, 6)}`]}>
-      {items?.map((c: any) => (
+      {items?.map((c: any, ci: number) => (
         <li class:list={["card", { box: style === "boxed" }]} data-tina-field={tf(c)}>
-          {c.image && <img class:list={["cimg", { logo: c.imageIsLogo }, c.imageFit && c.imageFit !== "fill" && `fit-${c.imageFit}`]} src={sized(c.image, 800)} alt={c.imageAlt || ""} loading="lazy" data-tina-field={tf(c, "image")} />}
+          {c.image && <img class:list={["cimg", { logo: c.imageIsLogo }, c.imageFit && c.imageFit !== "fill" && `fit-${c.imageFit}`]} style={dims[ci] ? `aspect-ratio: ${dims[ci].w} / ${dims[ci].h}` : undefined} src={sized(c.image, 800)} alt={c.imageAlt || ""} loading="lazy" data-tina-field={tf(c, "image")} />}
           {c.eyebrow && <p class="kicker" data-tina-field={tf(c, "eyebrow")}>{c.eyebrow}</p>}
           <h3 data-tina-field={tf(c, "title")}>{c.title}</h3>
           {c.body && <div class="text prose" data-tina-field={tf(c, "body")} set:html={richText(c.body)} />}

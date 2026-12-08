@@ -2,9 +2,11 @@
 import Buttons from "../Buttons.astro";
 import { richText } from "../../lib/richtext";
 import { sized, srcset } from "../../lib/img";
+import { imageSize } from "../../lib/imagesize";
 import { tf } from "../../lib/tina";
 import { toneClass } from "../../lib/tone";
 const { heading, body, bullets = [], image, imageAlt, imageFit, imageSide = "right", buttons, tone, anchor } = Astro.props;
+const dims = imageFit === "whole" ? await imageSize(image) : null;
 ---
 <section class:list={["section it", toneClass(tone)]} id={anchor || undefined} data-tina-field={tf(Astro.props)}>
   <div class:list={["wrap grid", { flip: imageSide === "left", solo: !image }]}>
@@ -18,7 +20,7 @@ const { heading, body, bullets = [], image, imageAlt, imageFit, imageSide = "rig
     </div>
     {image && (
       <figure class="media" data-tina-field={tf(Astro.props, "image")}>
-        <img class:list={["photo", imageFit && imageFit !== "fill" && `fit-${imageFit}`]} src={sized(image, 1500)} srcset={srcset(image)} sizes="(max-width: 900px) 100vw, 50vw" alt={imageAlt || ""} loading="lazy" />
+        <img class:list={["photo", imageFit && imageFit !== "fill" && `fit-${imageFit}`]} style={dims ? `aspect-ratio: ${dims.w} / ${dims.h}` : undefined} src={sized(image, 1500)} srcset={srcset(image)} sizes="(max-width: 900px) 100vw, 50vw" alt={imageAlt || ""} loading="lazy" />
       </figure>
     )}
   </div>
@@ -34,6 +36,6 @@ const { heading, body, bullets = [], image, imageAlt, imageFit, imageSide = "rig
   .ticks li { position: relative; padding-left: 26px; font-weight: 500; }
   .ticks li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 12px; height: 12px; background: var(--accent); }
   @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .flip .media { order: 0; } }
-  .media img.fit-whole { aspect-ratio: auto; width: auto; max-width: 100%; height: auto; max-height: 80vh; margin-inline: auto; display: block; object-fit: contain; }
+  .media img.fit-whole { aspect-ratio: auto; width: 100%; height: auto; max-height: 80vh; display: block; object-fit: contain; }
   .media img.fit-face { object-position: 50% 10%; }
 </style>
