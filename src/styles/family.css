@@ -22,7 +22,7 @@
   --fs-small: 0.92rem;
   --fs-fine: 0.85rem;
   --fs-btn: 1.5rem;
-  --fs-tag: 1.15rem;
+  --fs-tag: 1.5rem;                                  /* hero tags: 24px, the same as buttons and nav */
   --fs-nav: 1.5rem;
   --track: -0.02em;
   --lh-head: 0.95;
@@ -96,7 +96,7 @@ p:last-child { margin-bottom: 0; }
 
 /* Small label above a hero headline */
 .tag {
-  display: inline-block; padding: 6px 14px 4px; margin-bottom: 18px;
+  display: inline-block; padding: 8px 16px 5px; margin-bottom: 20px;
   background: var(--tag-bg); color: var(--tag-fg);
   font: 600 var(--fs-tag)/1 var(--display); letter-spacing: var(--track);
 }

@@ -63,7 +63,7 @@ The companies feed each other: Studios' apprentices are Immersive students, Stud
 Every site uses the same layout, type and components. Only colors, textures and names change per site (see the site section above).
 
 - **Type:** Bebas Neue Pro for headings, labels, buttons and nav (weight 600, -0.02em tracking, line height 0.95, mixed case, headlines up to about six words). Roboto for body text at 18px with 1.6 line height. Each site loads Bebas from its own Adobe Fonts kit.
-- **Type scale** (`--fs-*` tokens): h1 80px desktop and 52px phone, h2 60px and 40px, h3 34px and 28px, card titles 30px, lede about 21px, pull quotes and verses up to 51px, big stats up to 64px, buttons and nav 24px, small text about 15px.
+- **Type scale** (`--fs-*` tokens): h1 80px desktop and 52px phone, h2 60px and 40px, h3 34px and 28px, card titles 30px, lede about 21px, pull quotes and verses up to 51px, big stats up to 64px, buttons, nav and hero tags 24px, small text about 15px.
 - **Layout:** 1240px content width, 16 to 40px side gutters, 64 to 112px section padding. Square corners (Immersive's cards keep a 3px radius).
 - **Header:** black bar, 84px tall, 4px bottom rule in the site's brand color, 210px logo on the left, 24px nav with flat dropdowns, the header button on the right. Full nav at 1241px and up; phone menu at 1240px and below. An optional thin strip above it holds client logins.
 - **Buttons:** 52px tall, square, 24px Bebas label, 2px border. Primary is a solid fill; secondary is an outline in the text color. On hover the fill inverts. One style on every site.
