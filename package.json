@@ -6,7 +6,8 @@
     "dev": "tinacms dev -c \"astro dev\"",
     "build": "node scripts/build.mjs",
     "preview": "astro preview",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
   },
   "keywords": [],
   "author": "",

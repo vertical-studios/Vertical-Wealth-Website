@@ -80,6 +80,7 @@ npm install
 npm run dev          # site + editor at localhost:4321/admin
 npm run build        # scripts/build.mjs: tinacms build (local mode without TINA_TOKEN)
 npm run check        # after a build: banned phrases, internal links, SEO basics, JSON-LD
+npm run lighthouse   # after a build: Lighthouse on changed pages, every category 90+ (see Lighthouse)
 npx tinacms audit    # content against the Tina schema
 PORT=4321 HOST=127.0.0.1 node dist/server/entry.mjs   # serve the built site
 ```
@@ -103,18 +104,27 @@ To add a block: add a template in `tina/config.ts`, a component in `src/componen
 
 ## Family shell: keep it identical
 
-These files are byte-identical in all four repos: `src/styles/family.css`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/Buttons.astro`, `tina/family-settings.ts`, `scripts/check.mjs`, and this family block of CLAUDE.md.
+These files are byte-identical in all four repos: `src/styles/family.css`, `src/components/Header.astro`, `src/components/Footer.astro`, `src/components/Buttons.astro`, `tina/family-settings.ts`, `scripts/check.mjs`, `scripts/lighthouse.mjs`, and this family block of CLAUDE.md.
 
 - They own everything in "Shared design system" above. A site changes only colors and textures, through tokens in its `global.css` (`--btn-*`, `--hdr-*`, `--ftr-*` and its surface classes). Blocks size text with the `--fs-*` tokens, never raw sizes.
 - Never restyle the header, footer, buttons or type scale inside one site. If the shell has to change, change it here, copy the file to the other three repos, confirm with `md5sum`, and ship all four together. If the sibling repos aren't in this session, finish here and tell the user exactly which files still need syncing.
 - Site-only banned phrases and allowed exceptions for `npm run check` go in `scripts/check.config.json`, not in `check.mjs`.
 
+## Lighthouse: 90 or better in every category
+
+Every agent that changes a site runs it through Google Lighthouse, and no change may leave a page under 90 in Performance, Accessibility, Best Practices or SEO, on mobile or desktop. A subagent can run it while you keep working, but the result comes back before you push.
+
+- **Before you push:** `npm run build && npm run lighthouse`. It audits the home page, every page changed against `origin/main`, and the nav pages when a site-wide file changed (shell, styles, settings, layout, config). Add paths to cover more (`npm run lighthouse -- /team /work`), and use `npm run lighthouse -- --all` after a shell or design change.
+- Any score under 90 fails the run and lists the audits costing the most points. Fix the cause in the same change. Never lower the bar, drop pages or edit the script to get a pass. If a page already scores under 90 on `main`, tell the user instead of working around it.
+- **After the deploy is READY:** `npm run lighthouse -- --live` runs the same pages through Google PageSpeed Insights against the live build, the real-world score. It needs `PAGESPEED_API_KEY` (a free Google Cloud key with the PageSpeed Insights API enabled). If a live score is under 90, fix it or roll the deploy back right away and tell the user. Without a key, tell the user the live check was skipped.
+- Cloud sandboxes can't load Adobe Fonts or Squarespace images, so local runs there read Performance high and log console errors (Best Practices about 96). That is known noise, not proof of real-world speed: the live run is the source of truth.
+
 ## Before you push
 
-1. `npm run build && npm run check && npx tinacms audit` all pass.
+1. `npm run build && npm run check && npx tinacms audit && npm run lighthouse` all pass.
 2. Look at every changed page at 1440px and 390px (Playwright is available in cloud sessions): no horizontal scroll, header and footer intact.
 3. One logical change per commit, with a message that says what changed and why.
 
-Pushing `main` deploys production in about a minute. Push only when the user asks.
+Pushing `main` deploys production in about a minute. Push only when the user asks. Once the deploy is READY, run `npm run lighthouse -- --live`.
 
 <!-- VERTICAL FAMILY END -->
