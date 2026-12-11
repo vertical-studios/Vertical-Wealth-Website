@@ -29,6 +29,7 @@ Vertical Wealth is a fiduciary, fee-based financial planning and investment firm
 - Surfaces: `.on-white` (purple accents), `.on-black` and `.on-purple` (yellow accents, white text). Buttons hover to black, or to white on dark.
 - Flat: no texture and no drop shadows. Cards (`.box`) have a 2px border and a 6px purple top border. Square corners.
 - Photos in black and white (`.photo`).
+- Bebas text (headings, eyebrows, footer headings, nav, buttons) renders in Title Case through CSS (`text-transform: capitalize` in `global.css`).
 - Fonts: Bebas Neue Pro from Adobe Fonts kit `xhb8qju` (licensed for verticalwealth.life, www.verticalwealth.life, *.vercel.app and localhost), Roboto from Google Fonts.
 
 ## Working notes

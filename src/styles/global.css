@@ -60,6 +60,10 @@
 /* Back-to-back sections on the same surface read as one band, so the second skips its top padding instead of doubling the gap. */
 .on-white + .section.on-white, .on-black + .section.on-black, .on-purple + .section.on-purple { padding-top: 0; }
 
+/* Bebas text renders in Title Case (headings, eyebrows, footer headings, nav, buttons, table heads), so editors type naturally
+   and "the Atrium" always reads "The Atrium". */
+h1, h2, h3, h4, .tag, .fh, .tagline, .btn, .top-link, .group-btn, .sec-h, .head, .logo-text { text-transform: capitalize; }
+
 /* Boxes: flat cards with an accent top edge */
 .box { background: var(--bg); color: var(--fg); border: 2px solid var(--line); border-top: 6px solid var(--accent); }
 
