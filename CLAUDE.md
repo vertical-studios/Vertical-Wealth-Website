@@ -34,7 +34,7 @@ Vertical Wealth is a fiduciary, fee-based financial planning and investment firm
 
 ## Working notes
 
-- Tina Cloud isn't connected yet, so `/admin` only works locally until `TINA_CLIENT_ID` and `TINA_TOKEN` are set in Vercel. The GTM ID (`PUBLIC_GTM_ID`) isn't set yet either.
+- Tina Cloud is connected for Production (`TINA_CLIENT_ID` and `TINA_TOKEN` set in Vercel), so `/admin` works on the live site; Preview builds still get a local-only editor. The GTM ID (`PUBLIC_GTM_ID`) isn't set yet either.
 
 <!-- VERTICAL FAMILY START: everything from here to VERTICAL FAMILY END is identical in all four site repos. Change it in one, copy it to the other three. -->
 
