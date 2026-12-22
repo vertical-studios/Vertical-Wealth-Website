@@ -21,7 +21,9 @@ const ogImage = image || settings.ogImage;
 const schemas = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
 // Vertical Wealth's Google Tag Manager container. Set PUBLIC_GTM_ID in Vercel.
 // Tags fire on the real domain, and on previews only when Tag Assistant (gtm_debug) is open,
-// so preview traffic never pollutes reports.
+// so preview traffic never pollutes reports. The container loads at the visitor's first
+// interaction, or 2.5 seconds after the page finishes, so its ad and analytics tags don't
+// slow the first view.
 const GTM_ID = import.meta.env.PUBLIC_GTM_ID || "";
 ---
 <!doctype html>
@@ -61,12 +63,27 @@ const GTM_ID = import.meta.env.PUBLIC_GTM_ID || "";
     {GTM_ID && (
       <script is:inline define:vars={{ GTM_ID }}>
         if (/(^|\.)verticalwealth\.life$/.test(location.hostname) || /[?&]gtm_debug=/.test(location.search)) {
-          (function (w, d, s, l, i) {
-            w[l] = w[l] || []; w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
-            var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
-            j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
-            f.parentNode.insertBefore(j, f);
-          })(window, document, "script", "dataLayer", GTM_ID);
+          (function (w, d, l, i) {
+            var started = false;
+            var wake = ["pointerdown", "touchstart", "keydown", "scroll"];
+            var start = function () {
+              if (started) return;
+              started = true;
+              wake.forEach(function (e) { w.removeEventListener(e, start); });
+              w.removeEventListener("blur", start);
+              w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+              var j = d.createElement("script");
+              j.async = true; j.src = "https://www.googletagmanager.com/gtm.js?id=" + i;
+              d.head.appendChild(j);
+            };
+            w[l] = w[l] || [];
+            // Tag Assistant and the thank-you page (a conversion page) load it right away.
+            if (/[?&]gtm_debug=/.test(location.search) || /^\/thank-you/.test(location.pathname)) return start();
+            wake.forEach(function (e) { w.addEventListener(e, start, { passive: true }); });
+            w.addEventListener("blur", start); // fires when someone clicks into a form's iframe
+            var later = function () { setTimeout(start, 2500); };
+            if (d.readyState === "complete") later(); else w.addEventListener("load", later);
+          })(window, document, "dataLayer", GTM_ID);
         }
       </script>
     )}
